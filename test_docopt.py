@@ -8,6 +8,12 @@ from docopt import (docopt, DocoptExit, DocoptLanguageError,
 from pytest import raises
 
 
+def test_options_on_same_line_as_heading():
+    doc = 'Usage: prog [options]\n\nOptions: -a  All.\n'
+    assert docopt(doc, argv=[]) == {'-a': False}
+    assert docopt(doc, argv=['-a']) == {'-a': True}
+
+
 def test_pattern_flat():
     assert Required(OneOrMore(Argument('N')),
                     Option('-a'), Argument('M')).flat() == \
